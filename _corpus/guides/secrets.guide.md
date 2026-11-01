@@ -21,6 +21,7 @@ By name only:
 | `openrouter-api-key` | `modules/agents/default.nix` | `$OPENROUTER_API_KEY` via secretEnv |
 | `hetzner-api-key` | `modules/hetzner.nix` | `$HCLOUD_TOKEN` via secretEnv |
 | `gandi-api-key` | `modules/gandi.nix` (staged) | `$GANDI_TOKEN` via secretEnv |
+| `cloudflare-api-token`, `cloudflare-account-id`, `telegram-watcher-bot-token` | `modules/watcher.nix` | `$CLOUDFLARE_API_TOKEN`, `$CLOUDFLARE_ACCOUNT_ID`, `$TELEGRAM_BOT_TOKEN` via secretEnv, to deploy the box's watcher |
 | `proton-bridge-password` | `modules/proton.nix` | mbsync `passwordCommand` |
 | `restic-password` | `modules/restic-backup.nix` | `RESTIC_PASSWORD_FILE` in the backup job |
 | `protonvpn-key` | `modules/torrent.nix` | the WireGuard private key, root only |

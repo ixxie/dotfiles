@@ -36,5 +36,6 @@
     ./modules/restic-backup.nix
     ./modules/hetzner.nix
     ./modules/gandi.nix
+    ./modules/watcher.nix
   ];
 }
