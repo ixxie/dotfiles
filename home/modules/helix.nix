@@ -1,5 +1,18 @@
 # corpus:article/architecture
-{config, ...}: {
+{
+  config,
+  pkgs,
+  ...
+}: let
+  # Formats MDX with Prettier by the project's own config, found from the
+  # file's path; plain markdown passes through untouched
+  format-mdx = pkgs.writeShellScript "format-mdx" ''
+    case "$1" in
+      *.mdx) exec ${pkgs.prettier}/bin/prettier --stdin-filepath "$1" ;;
+      *) exec cat ;;
+    esac
+  '';
+in {
   home-manager.users.ixxie = {
     programs.helix = {
       enable = true;
@@ -129,6 +142,10 @@
             language-servers = [
               "marksman"
             ];
+            formatter = {
+              command = "${format-mdx}";
+              args = ["%{buffer_name}"];
+            };
             auto-format = true;
             soft-wrap.enable = true;
           }
