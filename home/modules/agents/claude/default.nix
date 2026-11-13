@@ -16,6 +16,18 @@
       cp * $out/
       chmod +x $out/apply-seccomp
     '';
+
+  # Playwright's bundled Chromium trails upstream security fixes (1.64.1 ships
+  # 156.0.8078.4, open to CVE-2026-118306 et al.), so its revision paths point
+  # at nixpkgs' own, patched and sandboxed, Chromium instead.
+  pwBrowsers = let
+    rev = name: pkgs.playwright-driver.browsersJSON.${name}.revision;
+    bin = "${pkgs.chromium}/bin/chromium";
+  in
+    pkgs.linkFarm "playwright-browsers-patched" {
+      "chromium-${rev "chromium"}/chrome-linux64/chrome" = bin;
+      "chromium_headless_shell-${rev "chromium-headless-shell"}/chrome-headless-shell-linux64/chrome-headless-shell" = bin;
+    };
 in {
   imports = [
     ./personal.nix
@@ -35,10 +47,10 @@ in {
       tree
       file
       unzip
-      playwright-driver.browsers
       (writeShellScriptBin "playwright" ''
-        export PLAYWRIGHT_BROWSERS_PATH="${playwright-driver.browsers}"
+        export PLAYWRIGHT_BROWSERS_PATH="${pwBrowsers}"
         export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+        export PATH="${nodejs_22}/bin:$PATH"
         exec ${nodejs_22}/bin/npx playwright@${playwright-driver.version} "$@"
       '')
     ];
