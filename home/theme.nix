@@ -45,6 +45,7 @@
   home-manager.users.ixxie = {
     # cursor
     home.pointerCursor = {
+      enable = true;
       size = 6;
       name = "graphite-dark";
       package = pkgs.graphite-cursors;

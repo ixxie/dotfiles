@@ -4,7 +4,7 @@
 let
   cfg = config.voyager;
 
-  voyager-pkg = inputs.janeway.packages.${pkgs.system}.default;
+  voyager-pkg = inputs.janeway.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   getScheme = default:
     if cfg.colors.accent != "" then cfg.colors
