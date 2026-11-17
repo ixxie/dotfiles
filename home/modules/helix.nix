@@ -55,6 +55,10 @@ in {
             command = "vue-language-server";
             args = ["--stdio"];
           };
+          marksman = {
+            command = "${pkgs.marksman}/bin/marksman";
+            args = ["server"];
+          };
           harper-ls = {
             command = "${pkgs.harper}/bin/harper-ls";
             args = ["--stdio"];
