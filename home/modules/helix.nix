@@ -55,6 +55,11 @@ in {
             command = "vue-language-server";
             args = ["--stdio"];
           };
+          harper-ls = {
+            command = "${pkgs.harper}/bin/harper-ls";
+            args = ["--stdio"];
+            config.harper-ls.dialect = "American";
+          };
         };
         language = [
           {
@@ -141,6 +146,7 @@ in {
             ];
             language-servers = [
               "marksman"
+              "harper-ls"
             ];
             formatter = {
               command = "${format-mdx}";
