@@ -18,7 +18,7 @@
         username = "ixxie";
         sessionVariables = {
           EDITOR = "hx";
-          BROWSER = "zen";
+          BROWSER = "zen-here";
           TERMINAL = "ghostty";
           GOPATH = "${config.xdg.dataHome}/go";
           GOMODCACHE = "${config.xdg.cacheHome}/go/mod";
@@ -47,7 +47,7 @@
         desktopEntries = {
           zen-beta = {
             name = "Zen";
-            exec = "zen-beta --name zen-beta %U";
+            exec = "zen-here %U";
             icon = "zen-browser";
             genericName = "Web Browser";
             startupNotify = true;

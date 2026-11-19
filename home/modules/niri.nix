@@ -91,6 +91,12 @@ in {
     libinput
     wl-clipboard-rs
     cliphist
+    # names the focused workspace after what it is for, e.g. `niri-mark qualia`
+    (writeShellApplication {
+      name = "niri-mark";
+      runtimeInputs = [ niri jq ];
+      text = builtins.readFile ./niri-mark.sh;
+    })
   ];
 
   voyager = {
