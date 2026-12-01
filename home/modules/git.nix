@@ -14,6 +14,18 @@
     programs.git = {
       enable = true;
       signing.format = null;
+      # Every workshop repository (and its worktrees) commits as cella's
+      # maintainer, author and committer alike; elsewhere, the office
+      # included, keeps the personal address below.
+      includes = [
+        {
+          condition = "gitdir:~/projects/workshop/";
+          contents.user = {
+            name = "Matan Bendix Shenhav";
+            email = "matan@cella.coop";
+          };
+        }
+      ];
       settings = {
         user = {
           name = "Matan Bendix Shenhav";
