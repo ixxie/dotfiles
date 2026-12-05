@@ -7,8 +7,8 @@
   cleanupRatio = 1.2;
   ns = "torrentvpn";
   wgIp = "10.2.0.2/32";
-  peerPublicKey = "m0HsRUbWzTEDSNH9BVrsnGaA9mGaHfQlLDD2ngzgJmc=";
-  peerEndpoint = "37.120.137.226:51820";
+  peerPublicKey = "c/PBUk5lfuqGRwA57J7SLNirHU476Op5QuihdNZZkFA=";
+  peerEndpoint = "89.222.96.187:51820"; # CH#741
   vethHost = "172.30.0.1/30";
   vethNs = "172.30.0.2/30";
   proxyPort = 8118;
