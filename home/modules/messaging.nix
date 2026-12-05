@@ -8,6 +8,20 @@
     # launch. keep the FHS env (krisp needs the unpatched binary).
     (discord.override {
       buildFHSEnv = args: buildFHSEnv (args // {dieWithParent = false;});
+      # 1.0.171 dropped the legacy module loader: point build_info.json at the
+      # bundled modules. drop once nixos-unstable has NixOS/nixpkgs#596428
+      unwrappedDiscord = discord.unwrappedDiscord.overrideAttrs (prev: {
+        nativeBuildInputs = prev.nativeBuildInputs ++ [jq];
+        postInstall =
+          (prev.postInstall or "")
+          + ''
+            for app in $out/opt/*/; do
+              jq --arg root "''${app}modules" '. + {disableUpdater: true, localModulesRoot: $root}' \
+                "$app/resources/build_info.json" > build_info.json
+              install -m444 build_info.json "$app/resources/build_info.json"
+            done
+          '';
+      });
     })
     cinny
   ];
