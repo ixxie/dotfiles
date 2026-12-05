@@ -12,6 +12,9 @@
   vethHost = "172.30.0.1/30";
   vethNs = "172.30.0.2/30";
   proxyPort = 8118;
+  rpcPort = 9091;
+  hostIp = "172.30.0.1";
+  nsIp = "172.30.0.2";
 
   tinyproxyConf = pkgs.writeText "tinyproxy.conf" ''
     Port ${toString proxyPort}
@@ -40,9 +43,32 @@ in {
   # leaves out); the sandbox has to be told, or the daemon cannot seed
   # from there. After a switch: transmission-remote -t all --find
   # /home/ixxie/files/library
-  systemd.services.transmission.serviceConfig.ReadWritePaths = [
-    "/home/ixxie/files/library"
-  ];
+  systemd.services.transmission = {
+    # the daemon lives in the VPN namespace and dies with the tunnel, so a
+    # peer never sees the real address
+    bindsTo = ["wg-${ns}.service"];
+    after = ["wg-${ns}.service"];
+    wantedBy = ["wg-${ns}.service"];
+    serviceConfig = {
+      NetworkNamespacePath = "/var/run/netns/${ns}";
+      BindReadOnlyPaths = ["/etc/netns/${ns}/resolv.conf:/etc/resolv.conf"];
+      ReadWritePaths = ["/home/ixxie/files/library"];
+    };
+  };
+
+  # forward host localhost -> the daemon's RPC in the namespace
+  systemd.services."rpc-${ns}-fwd" = {
+    description = "Forward transmission RPC from host to VPN namespace";
+    after = ["transmission.service"];
+    bindsTo = ["transmission.service"];
+    wantedBy = ["transmission.service"];
+    serviceConfig = {
+      ExecStart = "${pkgs.socat}/bin/socat TCP-LISTEN:${toString rpcPort},fork,bind=127.0.0.1,reuseaddr TCP:${nsIp}:${toString rpcPort}";
+      Restart = "on-failure";
+      # socat leaves with 143 on the SIGTERM a stop sends
+      SuccessExitStatus = [143];
+    };
+  };
 
   # torrent daemon
   services.transmission = {
@@ -60,8 +86,10 @@ in {
       dht-enabled = true;
       pex-enabled = true;
       utp-enabled = true;
-      rpc-bind-address = "127.0.0.1";
+      rpc-bind-address = nsIp;
+      rpc-port = rpcPort;
       rpc-whitelist-enabled = true;
+      rpc-whitelist = hostIp;
       speed-limit-up-enabled = true;
       speed-limit-up = 23;
     };
@@ -133,7 +161,7 @@ in {
     description = "HTTP proxy into ${ns} VPN namespace";
     bindsTo = ["wg-${ns}.service"];
     after = ["wg-${ns}.service"];
-    wantedBy = ["multi-user.target"];
+    wantedBy = ["multi-user.target" "wg-${ns}.service"];
     serviceConfig = {
       NetworkNamespacePath = "/var/run/netns/${ns}";
       BindReadOnlyPaths = "/etc/netns/${ns}/resolv.conf:/etc/resolv.conf";
@@ -148,10 +176,12 @@ in {
     description = "Forward HTTP proxy from host to VPN namespace";
     after = ["proxy-${ns}.service"];
     bindsTo = ["proxy-${ns}.service"];
-    wantedBy = ["multi-user.target"];
+    wantedBy = ["proxy-${ns}.service"];
     serviceConfig = {
       ExecStart = "${pkgs.socat}/bin/socat TCP-LISTEN:${toString proxyPort},fork,bind=127.0.0.1,reuseaddr TCP:172.30.0.2:${toString proxyPort}";
       Restart = "on-failure";
+      # socat leaves with 143 on the SIGTERM a stop sends
+      SuccessExitStatus = [143];
     };
   };
 }
