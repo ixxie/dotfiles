@@ -18,7 +18,6 @@ By name only:
 | sops key | declared in | reaches |
 |---|---|---|
 | `nix-access-tokens` | `nix.nix` | nix daemon and user `nix.conf` (`!include`) |
-| `openrouter-api-key` | `modules/agents/default.nix` | `$OPENROUTER_API_KEY` via secretEnv |
 | `hetzner-api-key` | `modules/hetzner.nix` | `$HCLOUD_TOKEN` via secretEnv |
 | `gandi-api-key` | `modules/gandi.nix` (staged) | `$GANDI_TOKEN` via secretEnv |
 | `cloudflare-api-token`, `cloudflare-account-id`, `telegram-watcher-bot-token` | `modules/watcher.nix` | `$CLOUDFLARE_API_TOKEN`, `$CLOUDFLARE_ACCOUNT_ID`, `$TELEGRAM_BOT_TOKEN` via secretEnv, to deploy the box's watcher |
