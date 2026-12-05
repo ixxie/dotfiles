@@ -123,6 +123,12 @@
       --prune
   '';
 in {
+  # pinned so the unattended run never hits an interactive host-key prompt
+  programs.ssh.knownHosts.bacillus = {
+    hostNames = ["bacillus.corpus.pub" "89.167.41.205"];
+    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBd2sr1MdrzgD8ahYZXLBP+YzloYvdroz5ElFJ3rzW1s";
+  };
+
   sops.secrets.restic-password = {
     owner = "ixxie";
     mode = "0400";
