@@ -26,9 +26,6 @@ By name only:
 | `restic-password` | `modules/restic-backup.nix` | `RESTIC_PASSWORD_FILE` in the backup job |
 | `protonvpn-key` | `modules/torrent.nix` | the WireGuard private key, root only |
 
-One more key is in the file and used by nothing: `paseo-password` (see
-[orphan secrets](corpus:ticket/26-09-23-orphan-secrets-and-a-dead-token-path)).
-
 ## Add a secret
 
 1. **Put the value in the file** (the operator):
