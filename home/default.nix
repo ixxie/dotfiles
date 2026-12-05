@@ -7,6 +7,7 @@
 
     # shell
     ./modules/cli.nix
+    ./modules/ssh.nix
     ./modules/fish.nix
     ./modules/helix.nix
     ./modules/ghostty.nix
