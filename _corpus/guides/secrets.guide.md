@@ -26,8 +26,7 @@ By name only:
 | `restic-password` | `modules/restic-backup.nix` | `RESTIC_PASSWORD_FILE` in the backup job |
 | `protonvpn-key` | `modules/torrent.nix` | the WireGuard private key, root only |
 
-Three more keys are in the file and used by nothing:
-`cella-credentials`, `opencode-api-key`, `paseo-password` (see
+One more key is in the file and used by nothing: `paseo-password` (see
 [orphan secrets](corpus:ticket/26-09-23-orphan-secrets-and-a-dead-token-path)).
 
 ## Add a secret
@@ -78,7 +77,7 @@ sees it:
 
 - A **new fish shell** reads the file at startup and gets the new value.
 - A **running shell, and everything started from it**, keeps the old one.
-  That includes agent sessions (Claude Code, Codex, OpenCode), tmux or
+  That includes agent sessions (Claude Code, Codex), tmux or
   zellij servers, and any long-running helper an agent spawned. Restart
   them after rotating a token; an agent that reports an auth failure right
   after a rotation is usually holding the old value.

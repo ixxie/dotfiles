@@ -55,9 +55,9 @@ modules = [
 [[layers]]
 name = "Dev & agents"
 modules = [
-  { id = "yo",     label = "yo CLI",                           icon = "terminal", color = "dev" },
-  { id = "agents", label = "agents · Claude, Codex, OpenCode", icon = "robot",    color = "dev", weight = 2 },
-  { id = "ops",    label = "ops · git, hcloud, gandi",         icon = "cloud",    color = "dev" },
+  { id = "yo",     label = "yo CLI",                   icon = "terminal", color = "dev" },
+  { id = "agents", label = "agents · Claude, Codex",   icon = "robot",    color = "dev", weight = 2 },
+  { id = "ops",    label = "ops · git, hcloud, gandi", icon = "cloud",    color = "dev" },
 ]
 
 [[edges]]
@@ -185,7 +185,7 @@ Most modules configure the user, and most of them do it from NixOS: they set
 ## Dev and agents
 
 - **git** (`modules/git.nix`): identity, aliases and gh.
-- **Agents** (`modules/agents/`): Claude Code, Codex and OpenCode share one
+- **Agents** (`modules/agents/`): Claude Code and Codex share one
   `AGENTS.md` and one `skills/` directory. Claude Code has two profiles
   built by `mkProfile` in `claude/lib.nix`: personal (`~/.claude`) and
   qualia (`~/.claude-qualia`, the work account), chosen by the working

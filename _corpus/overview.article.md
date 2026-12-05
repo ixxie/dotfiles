@@ -24,7 +24,7 @@ quiet stretches in between, and a history that reaches back to 2016 (see
 - **The user.** Shell (fish, starship, eza, zoxide), editor (helix),
   terminal (ghostty), file manager (yazi), the niri compositor and the
   cyberdeck bar, browsers, messaging, mail, media, design tools, and the
-  coding agents (Claude Code, Codex, OpenCode) with their shared
+  coding agents (Claude Code, Codex) with their shared
   instructions and skills.
 - **Services.** sops-nix for secrets, tailscale, a restic backup to the
   personal server, a VPN-namespaced transmission daemon, the Proton Mail
