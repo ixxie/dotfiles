@@ -1,5 +1,6 @@
 ---
-status: accepted
+status: superseded
+superseded_by: corpus:decision/26-12-06-services-reach-a-command-through-yo-with
 title: secretEnv exports secrets to shells
 ---
 

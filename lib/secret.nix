@@ -1,33 +1,29 @@
 # corpus:article/architecture
 # corpus:guide/secrets
-# corpus:decision/26-03-29-secretenv-exports-secrets-to-shells
+# corpus:decision/26-12-06-services-reach-a-command-through-yo-with
 {config, lib, ...}: let
-  cfg = config.secretEnv;
+  cfg = config.yo.services;
+  secrets = lib.unique (lib.concatMap lib.attrValues (lib.attrValues cfg));
 in {
-  options.secretEnv = lib.mkOption {
-    type = lib.types.attrsOf lib.types.str;
+  options.yo.services = lib.mkOption {
+    type = lib.types.attrsOf (lib.types.attrsOf lib.types.str);
     default = {};
-    description = "Map of sops secret names to environment variable names.";
-    example = {"hetzner-api-key" = "HCLOUD_TOKEN";};
+    description = ''
+      Per service, the environment variables `yo with <service> -- <cmd>`
+      sets for that one command, each mapped to the sops secret it reads.
+    '';
+    example = {hetzner.HCLOUD_TOKEN = "hetzner-api-key";};
   };
 
   config = lib.mkIf (cfg != {}) {
-    sops.secrets = lib.mapAttrs (_: _: {owner = "ixxie";}) cfg;
+    sops.secrets = lib.genAttrs secrets (_: {
+      owner = "ixxie";
+      mode = "0400";
+    });
 
-    # fish
-    home-manager.users.ixxie.programs.fish.interactiveShellInit =
-      lib.concatStringsSep "\n" (lib.mapAttrsToList (secret: var: ''
-        if test -f ${config.sops.secrets.${secret}.path}
-          set -gx ${var} (cat ${config.sops.secrets.${secret}.path})
-        end
-      '') cfg);
-
-    # bash / sh (POSIX shells via /etc/profile)
-    environment.extraInit =
-      lib.concatStringsSep "\n" (lib.mapAttrsToList (secret: var: ''
-        if [ -f "${config.sops.secrets.${secret}.path}" ]; then
-          export ${var}="$(cat "${config.sops.secrets.${secret}.path}")"
-        fi
-      '') cfg);
+    # names and paths only, never a value: yo reads the files itself
+    environment.etc."yo/services.json".text = builtins.toJSON (
+      lib.mapAttrs (_: lib.mapAttrs (_: s: config.sops.secrets.${s}.path)) cfg
+    );
   };
 }

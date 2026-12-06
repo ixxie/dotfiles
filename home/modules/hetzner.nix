@@ -1,10 +1,9 @@
 # corpus:article/architecture
 {pkgs, ...}: {
-  # Hetzner Cloud from any shell, agents included: the token rides the same
-  # secretEnv path as the other keys (sops → exported at shell init). Add
-  # the value with `sops secrets.yaml` under `hetzner-api-key` before
-  # switching — sops-nix refuses a config naming a secret the file lacks.
-  secretEnv."hetzner-api-key" = "HCLOUD_TOKEN";
+  # Hetzner Cloud, its token reaching one command at a time:
+  # `yo with hetzner -- hcloud server list`. The token can delete the
+  # servers and the Storage Box with every backup, so no shell holds it.
+  yo.services.hetzner.HCLOUD_TOKEN = "hetzner-api-key";
 
   home-manager.users.ixxie.home.packages = with pkgs; [
     hcloud

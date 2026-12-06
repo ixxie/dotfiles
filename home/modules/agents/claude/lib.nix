@@ -17,6 +17,12 @@
     };
     preferredReasoningEffort = "max";
     permissions.defaultMode = "auto";
+    # corpus:decision/26-12-06-services-reach-a-command-through-yo-with
+    # The decrypted secrets are out of an agent's reach, the sandbox's too;
+    # `yo with` runs outside it, so a service's keys reach a command only
+    # through it, as q does with its token store.
+    permissions.deny = ["Read(//run/secrets/**)"];
+    sandbox.excludedCommands = ["yo with"];
     skipAutoPermissionPrompt = true;
     # corpus:decision/26-09-24-autonomous-usage-stays-under-80-of-the-session-limit
     # Records rate_limits (when Claude Code passes them) to
@@ -102,8 +108,17 @@
         echo "warning: $target is not valid JSON — seeding it fresh" >&2
       fi
       # Declared second, so it wins key by key; everything else survives.
+      # The guard lists are unioned rather than replaced: `q setup` writes
+      # its own deny rules and exclusions into the same arrays.
       printf '%s' "$existing" \
-        | ${pkgs.jq}/bin/jq -s '.[0] * .[1]' - ${declared} > "$target.new"
+        | ${pkgs.jq}/bin/jq -s '
+            def union($p): ((.[0] | getpath($p)) // []) + ((.[1] | getpath($p)) // []) | unique;
+            . as $both
+            | (.[0] * .[1])
+            | reduce (["permissions", "deny"], ["sandbox", "excludedCommands"]) as $p (.;
+                ($both | union($p)) as $u
+                | if $u == [] then . else setpath($p; $u) end)
+          ' - ${declared} > "$target.new"
       mv "$target.new" "$target"
       chmod 644 "$target"
     '';

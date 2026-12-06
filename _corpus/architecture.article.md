@@ -38,7 +38,7 @@ modules = [
 [[layers]]
 name = "Services"
 modules = [
-  { id = "sops",      label = "sops-nix + secretEnv", icon = "vault",   color = "svc" },
+  { id = "sops",      label = "sops-nix + yo with", icon = "vault",   color = "svc" },
   { id = "tailscale", label = "tailscale",            icon = "network", color = "svc" },
   { id = "restic",    label = "restic → bacillus",    icon = "archive", color = "svc" },
   { id = "greeter",   label = "greetd + tuigreet",    icon = "lock",    color = "svc" },
@@ -131,8 +131,8 @@ defaults.
 
 - **Secrets.** sops-nix decrypts `secrets.yaml` at activation. Each secret
   is declared by the module that uses it, and `lib/secret.nix` adds the
-  `secretEnv` option, which exports chosen secrets as environment variables
-  in fish (interactive init) and in POSIX shells (`environment.extraInit`).
+  `yo.services` option, which names the secrets a service sets for one
+  command run under `yo with <service> -- <cmd>`; no shell holds them.
   See [managing secrets](corpus:guide/secrets).
 - **tailscale** (`modules/tailscale.nix`): a client with `ixxie` as
   operator. Nothing else in the config depends on it; the backup
@@ -193,12 +193,12 @@ Most modules configure the user, and most of them do it from NixOS: they set
   `settings.json` is merged on activation rather than linked, since Claude
   Code and other tools write to it at runtime. Codex reads a system-level
   `/etc/codex/config.toml` for the same reason. The module exports the
-  OpenRouter key through `secretEnv`. See
+  See
   [one agents module](corpus:decision/26-05-21-one-agents-module-for-every-agent).
 - **Ops** (`modules/hetzner.nix`, `modules/gandi.nix`): hcloud and
-  nixos-anywhere with `HCLOUD_TOKEN`, and the Gandi API with
-  `GANDI_TOKEN` (the Gandi module is staged but not yet committed), so an
-  agent can provision without being handed a token.
+  nixos-anywhere, and the Gandi API, their tokens reaching a command
+  through `yo with hetzner`, `yo with gandi` or `yo with gandi-cella`, so
+  an agent can provision without being handed a token or holding one.
 - `modules/vitro.nix` is kept but commented out of the flake; see
   [the vitro module is dead](corpus:ticket/26-09-23-vitro-module-is-dead).
 
