@@ -16,6 +16,19 @@
         hostname = "89.167.41.205";
         user = "ixxie";
       };
+      # the laptop's backup on the Storage Box (restic-backup.nix)
+      storagebox = {
+        hostname = "u719998.your-storagebox.de";
+        port = 23;
+        user = "u719998-sub2";
+        identityFile = "~/.ssh/storagebox";
+        identitiesOnly = true;
+      };
     };
+  };
+
+  programs.ssh.knownHosts.bacillus = {
+    hostNames = ["bacillus.corpus.pub" "89.167.41.205"];
+    publicKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBd2sr1MdrzgD8ahYZXLBP+YzloYvdroz5ElFJ3rzW1s";
   };
 }

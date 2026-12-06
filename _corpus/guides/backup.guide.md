@@ -4,23 +4,27 @@ title: Backup
 
 # Backup
 
-The home directory is backed up daily with restic to the personal server,
-bacillus. Everything is in `modules/restic-backup.nix`; the reasoning is in
-[backup to bacillus by its public name](corpus:decision/26-09-23-backup-to-bacillus-by-public-name).
+The home directory is backed up daily with restic to the workshop's Storage
+Box, by a sub-account of its own. Everything is in `modules/restic-backup.nix`.
+Until 6 Dec 2026 it went to bacillus
+([backup to bacillus by its public name](corpus:decision/26-09-23-backup-to-bacillus-by-public-name));
+it moved because bacillus's 49 G volume could not hold it, and because box
+sessions run as `ixxie` there and could delete it.
 
 ## Where it goes
 
 | | |
 |---|---|
-| repository | `sftp:ixxie@bacillus.corpus.pub:/var/backup/restic/contingent` |
-| storage | a Hetzner Volume mounted at `/var/backup` on bacillus, which outlives the VM |
-| transport | SFTP over ssh as `ixxie`, key-only, by public DNS; no tailnet |
+| repository | `sftp:u719998-sub2@u719998.your-storagebox.de:restic` (`sftp:storagebox:restic` by the ssh alias) |
+| storage | Storage Box `workshop-backup` (701740, BX11, 1 TB), sub-account `u719998-sub2` (410436), homed at `contingent/`; the box keeps Hetzner's snapshots |
+| transport | SFTP on port 23, key-only by `~/.ssh/storagebox` (P-384, no passphrase: the run is unattended); the host key is pinned; the sub-account alone is reachable from outside Hetzner |
 | password | sops secret `restic-password`, passed as `RESTIC_PASSWORD_FILE` |
 | source | `/home/ixxie`, `--one-file-system`, tagged `daily`, host `contingent` |
-| schedule | `restic-backup-bacillus.timer`: 03:00, up to 30 min jitter, `Persistent` (a missed run happens at next boot) |
+| schedule | `restic-backup.timer`: 03:00, up to 30 min jitter, `Persistent` (a missed run happens at next boot) |
 | retention | `forget --keep-daily 7 --keep-weekly 4 --keep-monthly 6 --prune` after each run |
 
-The service runs as `ixxie` at `Nice=19` with idle IO priority. It
+The service runs as `ixxie` at `Nice=19` with idle IO priority, and holds
+off sleep while it runs (a polkit rule lets it, with no login session). It
 initializes the repository if it cannot list snapshots (the first run
 against a fresh volume) and clears stale locks before backing up.
 
@@ -50,23 +54,21 @@ the `excludes` text and switch.
 ## Run and check it
 
 ```sh
-systemctl start restic-backup-bacillus     # run now instead of waiting for 03:00
-systemctl status restic-backup-bacillus    # last result
-journalctl -u restic-backup-bacillus -e    # its log
-systemctl list-timers restic-backup-bacillus
+systemctl start restic-backup     # run now instead of waiting for 03:00
+systemctl status restic-backup    # last result
+journalctl -u restic-backup -e    # its log
+systemctl list-timers restic-backup
 ```
 
 A failed run is only visible there; nothing notifies (see
 [backup failures are silent](corpus:ticket/26-09-23-backup-failures-are-silent)).
-The first run against bacillus still waits on a switch (see
-[the first run](corpus:ticket/26-09-23-backup-first-run-waits-on-a-switch)).
 
 ## Restore
 
 As `ixxie`, with the repository and password in the environment:
 
 ```sh
-export RESTIC_REPOSITORY=sftp:ixxie@bacillus.corpus.pub:/var/backup/restic/contingent
+export RESTIC_REPOSITORY=sftp:storagebox:restic
 export RESTIC_PASSWORD_FILE=/run/secrets/restic-password
 
 restic snapshots                                     # what exists
