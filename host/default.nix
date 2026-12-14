@@ -2,6 +2,7 @@
 {
   imports = [
     ./device.nix
+    ./battery.nix
     ./hardware.nix
     ./nix.nix
     ./system.nix
