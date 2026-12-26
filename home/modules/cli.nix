@@ -56,6 +56,5 @@ in {
     wget
     # desktop utilities
     tumbler
-    xarchiver
   ];
 }
