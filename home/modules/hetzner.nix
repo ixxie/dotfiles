@@ -7,6 +7,5 @@
 
   home-manager.users.ixxie.home.packages = with pkgs; [
     hcloud
-    nixos-anywhere
   ];
 }

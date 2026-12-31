@@ -6,11 +6,11 @@ user-invocable: false
 
 # NixOS Environment
 
-This is a NixOS system. Unlike traditional Linux distributions, many common commands may not be available.
+This is a NixOS system. Common CLI tools (rg, fd, jq, yq, bc, python3, node, sqlite3, magick, gh, curl, openssl and more) are installed system-wide; toolchains come from the project's devShell. For anything else, packages are not installed globally.
 
 **NEVER** attempt to install packages. No `apt`, `yum`, `pacman`, `npm install -g`, `pip install`, or similar — they don't exist or won't work here.
 
-Instead, use `nix shell` to temporarily access any tool you need:
+Instead, use `nix shell` to temporarily access any tool you need. `nixpkgs` resolves to the system's pinned nixpkgs, offline:
 
 ```
 nix shell nixpkgs#jq -c 'jq .version package.json'

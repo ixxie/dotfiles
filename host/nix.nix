@@ -16,7 +16,6 @@
     nix-prefetch-git
     nixfmt
     glibcLocales # nix locale bug
-    nixos-anywhere
     sops
   ];
 
@@ -39,6 +38,10 @@
         "nix-command"
         "flakes"
       ];
+      # `nixpkgs#…` resolves through the system registry alone, to the
+      # nixpkgs this system is built from: no registry download, no second
+      # nixpkgs to evaluate, offline and already in the store
+      flake-registry = "";
       substituters = [
         "https://cache.nixos.org/"
         "https://niri.cachix.org"

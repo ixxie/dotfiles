@@ -1,10 +1,6 @@
 # corpus:article/architecture
-{pkgs, ...}: {
+{...}: {
   home-manager.users.ixxie = {
-    home.packages = with pkgs; [
-      gh
-    ];
-
     programs.direnv = {
       enable = true;
       silent = true;

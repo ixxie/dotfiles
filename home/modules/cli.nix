@@ -15,14 +15,11 @@
     ];
     noDisplay = true;
   };
-  vercel = pkgs.callPackage ../../pkgs/vercel.nix {};
 in {
   # Basic Package Suite
   environment.systemPackages = with pkgs; [
     ddate
     dig
-    file
-    gnumake
     htop
     libnotify
     lm_sensors
@@ -35,15 +32,9 @@ in {
     _1password-gui
     viu
     viu-desktop
-    ripgrep
     sway-launcher-desktop
     wl-clipboard
     simple-scan
-    tree
-    unzip
-    uv
-    vercel
-    wget
     # desktop utilities
     tumbler
   ];

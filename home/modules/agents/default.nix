@@ -3,6 +3,7 @@
 {
   imports = [
     ./claude
+    ./toolbelt.nix
   ];
 
   # The workstream dev servers (one per agent worktree, behind a front the

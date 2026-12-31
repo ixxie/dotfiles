@@ -38,15 +38,6 @@ in {
     home.packages = with pkgs; [
       inputs.claude-code.packages.x86_64-linux.default
       (pkgs.callPackage ./usage-record.nix {})
-      curl
-      wget
-      jq
-      yq-go
-      ripgrep
-      fd
-      tree
-      file
-      unzip
       (writeShellScriptBin "playwright" ''
         export PLAYWRIGHT_BROWSERS_PATH="${pwBrowsers}"
         export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
