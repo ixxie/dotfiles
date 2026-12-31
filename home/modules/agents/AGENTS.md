@@ -55,6 +55,7 @@ I am in a NixOS environment, with tools in three layers:
 - A toolbelt is installed system-wide: rg, fd, jq, yq, bc, file, tree, zip/unzip, xxd, strings, curl, wget, socat, openssl, tmux, pstree, lsusb, lspci, python3, uv, node, sqlite3, magick, gh
 - Toolchains and versioned runtimes come from the project's devShell, loaded by direnv: use the project's, don't reach past it
 - Anything else: `nix shell nixpkgs#<pkg>`, which resolves offline to the system's own nixpkgs
+- My interactive shell is bash: give me lines to run in bash
 
 - Flakes don't see untracked files: `git add` (or `git add -N`) new files before `nix eval`, build or lock
 - A `git+file` input on a dirty tree builds the working tree while the lock names the old rev: commit first

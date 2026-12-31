@@ -8,7 +8,7 @@
     # shell
     ./modules/cli.nix
     ./modules/ssh.nix
-    ./modules/fish.nix
+    ./modules/bash.nix
     ./modules/helix.nix
     ./modules/ghostty.nix
     ./modules/yazi.nix

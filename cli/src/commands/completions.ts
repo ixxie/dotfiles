@@ -6,7 +6,7 @@ import { findApps } from "./open.ts";
 export default function register(program: Command) {
   program
     .command("completions")
-    .description("Generate fish completions")
+    .description("Generate shell completions")
     .argument("[command]", "Command to complete")
     .argument("[current]", "Current word being typed")
     .action(async (command?: string, current?: string) => {

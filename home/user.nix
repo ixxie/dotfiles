@@ -100,6 +100,6 @@
       "lp"
     ];
     isNormalUser = true;
-    shell = pkgs.fish;
+    shell = pkgs.bashInteractive;
   };
 }
