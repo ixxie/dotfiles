@@ -29,7 +29,10 @@
     };
 
   inputs = {
-    base16.url = "github:SenchoPens/base16.nix";
+    base16 = {
+      url = "github:SenchoPens/base16.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     zapp = {
       url = "github:zsa/zapp";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -37,14 +40,8 @@
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    codex-cli = {
-      url = "github:sadjow/codex-cli-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    colmena = {
-      url = "github:zhaofengli/colmena";
-      inputs.nixpkgs.follows = "nixpkgs";
+      # only read on darwin
+      inputs.nixpkgs-darwin.follows = "nixpkgs";
     };
     cyberdeck = {
       url = "git+file:///home/ixxie/projects/playground/cyberdeck";
@@ -61,6 +58,8 @@
     niri = {
       url = "github:sodiboo/niri-flake";
       inputs.nixpkgs.follows = "nixpkgs";
+      # only builds niri-stable, which we don't use
+      inputs.nixpkgs-stable.follows = "nixpkgs";
     };
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
@@ -80,6 +79,10 @@
     # };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
+      # Its package is upstream's binary run through wrapFirefox, so following
+      # costs no build; its home module borrows home-manager's firefox module.
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
     };
   };
 }

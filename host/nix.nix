@@ -1,12 +1,9 @@
 # corpus:article/architecture
 {
   pkgs,
-  inputs,
   config,
   ...
-}: let
-  colmena = inputs.colmena.packages.x86_64-linux.colmena;
-in {
+}: {
   sops.secrets.nix-access-tokens = {
     mode = "0440";
     owner = "ixxie";
@@ -20,7 +17,6 @@ in {
     nixfmt
     glibcLocales # nix locale bug
     nixos-anywhere
-    colmena
     sops
   ];
 
