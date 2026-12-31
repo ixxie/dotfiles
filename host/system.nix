@@ -42,10 +42,22 @@ in
   # agents running pytest+postgres this way leaked ~230G into /tmp
   systemd.tmpfiles.rules = [ "e /tmp/nix-shell.* - - - 3d" ];
 
+  # driverless printing and scanning (IPP Everywhere / eSCL), over the
+  # network via mDNS and over USB via ipp-usb
   services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+  services.ipp-usb.enable = true;
+  hardware.sane = {
+    enable = true;
+    extraBackends = [ pkgs.sane-airscan ];
+  };
 
   # environment
-  time.timeZone = "Europe/Paris";
+  time.timeZone = "Europe/Helsinki";
   i18n.defaultLocale = "en_IE.UTF-8";
 
   # nix-ld for running unpatched binaries

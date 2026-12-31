@@ -109,6 +109,8 @@
       "audio"
       "docker"
       "input"
+      "scanner"
+      "lp"
     ];
     isNormalUser = true;
     shell = pkgs.fish;
