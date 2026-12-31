@@ -24,6 +24,14 @@ in {
   environment.systemPackages = with pkgs; [
     protonmail-bridge
     isync
+    # syncs one Proton Mail folder into ~/files/mail/proton/
+    (writeShellScriptBin "proton.sync" ''
+      if [ $# -ne 1 ]; then
+        echo "usage: proton.sync <folder>" >&2
+        exit 1
+      fi
+      exec mbsync "proton:$1"
+    '')
   ];
 
   home-manager.users.ixxie = {
@@ -69,17 +77,6 @@ in {
         RestartSec = 5;
       };
       Install.WantedBy = [ "default.target" ];
-    };
-
-    programs.fish.functions."proton.sync" = {
-      description = "Sync a specific Proton Mail folder into ~/mail/proton/";
-      body = ''
-        if test (count $argv) -ne 1
-          echo "usage: proton.sync <folder>"
-          return 1
-        end
-        mbsync proton:$argv[1]
-      '';
     };
   };
 }
