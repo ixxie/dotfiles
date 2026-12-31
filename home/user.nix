@@ -59,18 +59,6 @@
             ];
             settings.StartupWMClass = "zen-beta";
           };
-          gimp = {
-            name = "GIMP";
-            exec = "gimp %U";
-            icon = "gimp";
-            genericName = "Image Editor";
-            categories = [ "Graphics" "2DGraphics" "RasterGraphics" ];
-            mimeType = [
-              "image/bmp" "image/gif" "image/jpeg" "image/png"
-              "image/svg+xml" "image/tiff" "image/webp"
-            ];
-            settings.StartupWMClass = "gimp";
-          };
         };
         mimeApps = {
           enable = true;
@@ -107,7 +95,6 @@
       "networkmanager"
       "adbusers"
       "audio"
-      "docker"
       "input"
       "scanner"
       "lp"

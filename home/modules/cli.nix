@@ -23,15 +23,11 @@ in {
     dig
     file
     gnumake
-    gparted
     htop
     libnotify
-    ledger
     lm_sensors
-    lshw
     lsof
     man-pages
-    ngrok
     openssh
     p7zip-rar
     rar
@@ -41,14 +37,8 @@ in {
     viu-desktop
     ripgrep
     sway-launcher-desktop
-    grim
-    slurp
-    wayfreeze
-    wl-screenrec
     wl-clipboard
-    screenkey
     simple-scan
-    testdisk
     tree
     unzip
     uv

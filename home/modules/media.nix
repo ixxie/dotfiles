@@ -1,8 +1,8 @@
 # corpus:article/architecture
 {pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    spotify
     celluloid
+    # Claude Code voice mode records the mic through sox's `rec`
     sox
   ];
 

@@ -70,7 +70,4 @@ in
       size = 64 * 1024;
     }
   ];
-
-  # docker daemon
-  virtualisation.docker.enable = true;
 }
