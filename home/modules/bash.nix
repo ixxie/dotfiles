@@ -12,6 +12,77 @@
 }:
 let
   s = config.scheme;
+  c = n: "#${s."base${n}"}";
+  # ble.sh's defaults are fixed 256-colour indexes with background blocks;
+  # these follow the base16 roles fish used: commands green, strings yellow,
+  # operators blue, errors red, comments and suggestions base03
+  bleFaces = {
+    auto_complete = "fg=${c "03"}";
+    disabled = "fg=${c "03"}";
+    syntax_default = "none";
+    syntax_command = "fg=${c "0B"}";
+    syntax_quoted = "fg=${c "0A"}";
+    syntax_quotation = "fg=${c "0A"},bold";
+    syntax_escape = "fg=${c "0C"}";
+    syntax_expr = "fg=${c "0D"}";
+    syntax_error = "fg=${c "08"},underline";
+    syntax_varname = "fg=${c "08"}";
+    syntax_delimiter = "fg=${c "0D"}";
+    syntax_param_expansion = "fg=${c "0E"}";
+    syntax_history_expansion = "fg=${c "0E"},bold";
+    syntax_function_name = "fg=${c "0D"},bold";
+    syntax_comment = "fg=${c "03"}";
+    syntax_glob = "fg=${c "0C"},bold";
+    syntax_brace = "fg=${c "0C"}";
+    syntax_tilde = "fg=${c "0D"},bold";
+    syntax_document = "fg=${c "0A"}";
+    syntax_document_begin = "fg=${c "0A"},bold";
+    command_builtin = "fg=${c "0B"}";
+    command_builtin_dot = "fg=${c "0B"},bold";
+    command_alias = "fg=${c "0B"}";
+    command_function = "fg=${c "0B"}";
+    command_file = "fg=${c "0B"}";
+    command_keyword = "fg=${c "0E"}";
+    command_jobs = "fg=${c "0B"},bold";
+    command_directory = "fg=${c "0D"},underline";
+    command_suffix = "fg=${c "00"},bg=${c "0B"}";
+    command_suffix_new = "fg=${c "00"},bg=${c "08"}";
+    argument_option = "fg=${c "0C"}";
+    argument_error = "fg=${c "08"},underline";
+    filename_directory = "underline,fg=${c "0D"}";
+    filename_directory_sticky = "underline,fg=${c "0D"},bold";
+    filename_link = "underline,fg=${c "0C"}";
+    filename_executable = "underline,fg=${c "0B"}";
+    filename_other = "underline";
+    filename_orphan = "underline,fg=${c "08"}";
+    filename_warning = "underline,fg=${c "08"}";
+    filename_url = "underline,fg=${c "0D"}";
+    filename_pipe = "underline,fg=${c "0A"}";
+    filename_socket = "underline,fg=${c "0C"}";
+    filename_block = "underline,fg=${c "0A"}";
+    filename_character = "underline,fg=${c "0A"}";
+    filename_setuid = "underline,fg=${c "09"}";
+    filename_setgid = "underline,fg=${c "09"}";
+    varname_array = "fg=${c "09"},bold";
+    varname_empty = "fg=${c "04"}";
+    varname_export = "fg=${c "0E"},bold";
+    varname_expr = "fg=${c "0E"}";
+    varname_hash = "fg=${c "09"},bold";
+    varname_new = "fg=${c "0B"}";
+    varname_number = "fg=${c "09"}";
+    varname_readonly = "fg=${c "0E"}";
+    varname_transform = "fg=${c "0C"}";
+    varname_unset = "fg=${c "03"}";
+    region = "fg=${c "05"},bg=${c "02"}";
+    region_target = "fg=${c "07"},bg=${c "02"}";
+    region_match = "fg=${c "0A"},bg=${c "02"}";
+    region_insert = "fg=${c "0D"},bg=${c "01"}";
+    overwrite_mode = "fg=${c "00"},bg=${c "0C"}";
+    menu_filter_input = "fg=${c "00"},bg=${c "0A"}";
+    cmdinfo_cd_cdpath = "fg=${c "0D"},bg=${c "01"}";
+    prompt_status_line = "fg=${c "05"},bg=${c "01"}";
+    vbell_erase = "bg=${c "01"}";
+  };
   hx-open = pkgs.writeShellScriptBin "hx-open" ''
     exec ghostty -e hx "$@"
   '';
@@ -185,8 +256,7 @@ in
       bleopt prompt_ps1_final='$(${pkgs.starship}/bin/starship module character)'
       bleopt prompt_ps1_transient=always
       bleopt complete_menu_style=desc
-      ble-face auto_complete='fg=#${s.base03}'
-      ble-face syntax_comment='fg=#${s.base03}'
+      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "ble-face ${n}='${v}'") bleFaces)}
       ble-import -d integration/zoxide
     '';
   };

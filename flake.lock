@@ -71,11 +71,11 @@
         "phosphor-icons": "phosphor-icons"
       },
       "locked": {
-        "lastModified": 1798318134,
-        "narHash": "sha256-0QG2ZyId62j4cO4AWfOeZ/CXmNzr56VgIGf0wysFycE=",
+        "lastModified": 1798730082,
+        "narHash": "sha256-QqPkh28df//h3HDEPyREPWtLP1qXtkXW9JM+WAJU7RI=",
         "ref": "refs/heads/main",
-        "rev": "81c897039cb905e75c96ffb1455da2d39806213c",
-        "revCount": 51,
+        "rev": "73c1e26473e07cb7381e0578c0933f72e87ee292",
+        "revCount": 52,
         "type": "git",
         "url": "file:///home/ixxie/projects/playground/cyberdeck"
       },
